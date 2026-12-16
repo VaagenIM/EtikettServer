@@ -21,6 +21,12 @@ spaghetti code.)
 
 Visit `http://ip-address:5000/` in your browser to design and print labels. You can also integrate in your own application by using the API endpoints.
 
+## Access control
+
+`FQDN` only redirects requests whose `Host` header is something else. It does not block access: anyone who can reach
+port 5000 can send `Host: <your FQDN>` to the IP address and use `/print` directly. Restrict access with a firewall
+(allow only the proxy, or the machines that should print) and put access control in the proxy.
+
 ## Endpoints
 
 ### GET `/preview?id={id}&name={name}&variant={variant}&category={category}`
